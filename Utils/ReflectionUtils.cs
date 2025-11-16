@@ -117,7 +117,7 @@ public abstract class ReflectionUtils
             return (null, medItem, false);
         }
 
-        var healthControllerField = GetOrCacheField(medEffectType, "activeHealthController_0");
+        var healthControllerField = GetOrCacheField(medEffectType, "ActiveHealthController_0");
         if (healthControllerField?.GetValue(instance) is not ActiveHealthController healthController)
         {
             SmartActionLogger.Log($"[MedEffect.{hookName}] ⚠️ Unable to get ActiveHealthController");

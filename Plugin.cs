@@ -6,9 +6,13 @@ using HarmonyLib;
 using SmartAction.Utils;
 using UnityEngine;
 
+// TODO: Allow player to start sprinting while using meds
+// TODO: Make debug option part of bepinex rather than a separate file
+// TODO: Change speed values to 0.X instead of XX values?
+
 namespace SmartAction
 {
-    [BepInPlugin("com.spt.SmartAction", "SmartAction", "1.0.0")]
+    [BepInPlugin("com.spt.SmartAction", "SmartAction", "1.1.0")]
     public class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource LOGSource;

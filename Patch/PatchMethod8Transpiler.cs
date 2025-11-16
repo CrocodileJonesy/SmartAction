@@ -8,7 +8,7 @@ using SmartAction.Utils;
 
 namespace SmartAction.Patch
 {
-    [HarmonyPatch(typeof(Player.MedsController.Class1172), "method_8")]
+    [HarmonyPatch(typeof(Player.MedsController.ObservedMedsControllerClass), "method_8")]
     public static class PatchMethod8
     {
         [HarmonyTranspiler]

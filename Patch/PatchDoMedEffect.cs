@@ -141,11 +141,11 @@ namespace SmartAction.Patch
             var type = effect.GetType();
             while (type != null)
             {
-                var workTimeField = ReflectionUtils.GetOrCacheField(type, "float_12");
+                var workTimeField = ReflectionUtils.GetOrCacheField(type, "Float_12");
                 if (workTimeField != null)
                 {
                     workTimeField.SetValue(effect, 0f);
-                    SmartActionLogger.Log($"[DoMedEffect] float_12 to 0");
+                    SmartActionLogger.Log($"[DoMedEffect] Float_12 to 0");
                     break;
                 }
 

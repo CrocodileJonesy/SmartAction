@@ -5,17 +5,17 @@ using SmartAction.Utils;
 
 namespace SmartAction.Patch
 {
-    [HarmonyPatch(typeof(Player.MedsController.Class1172))]
+    [HarmonyPatch(typeof(Player.MedsController.ObservedMedsControllerClass))]
     public static class PatchEndOfCycle
     {
         [HarmonyPostfix]
         [HarmonyPatch("method_9")]
-        public static void Postfix_EndOfCycle(Player.MedsController.Class1172 __instance)
+        public static void Postfix_EndOfCycle(Player.MedsController.ObservedMedsControllerClass __instance)
         {
             var medsControllerField = __instance
                 .GetType()
                 .GetField(
-                    "medsController_0", 
+                    "MedsController_0", 
                     BindingFlags.Instance |
                     BindingFlags.NonPublic);
             var medsController = medsControllerField?.GetValue(__instance);

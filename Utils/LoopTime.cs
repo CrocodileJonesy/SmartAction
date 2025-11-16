@@ -5,8 +5,12 @@ using HarmonyLib;
 
 namespace SmartAction.Utils
 {
+
     public abstract class LoopTime
     {
+        // The property is in ActiveHealthController
+        public const string HealthClassVar = nameof(ActiveHealthController.GClass3008.Gclass3008_0);
+
         public static float OriginalLoopTime { get; private set; }
         private static FieldInfo _loopTimeField;
         private static bool _isInitialized = false;
@@ -24,17 +28,17 @@ namespace SmartAction.Utils
 
             try
             {
-                var gclass2823Property = AccessTools.Property(typeof(ActiveHealthController.GClass2813), "GClass2823_0");
+                var gclass2823Property = AccessTools.Property(typeof(ActiveHealthController.GClass3008), "GClass3019_0");
                 if (gclass2823Property == null)
                 {
-                    SmartActionLogger.Error($"❌ [LoopTime] Could not find property GClass2823_0");
+                    SmartActionLogger.Error($"❌ [LoopTime] Could not find property GClass3019_0");
                     return;
                 }
 
                 var gclass2823Instance = gclass2823Property.GetValue(null);
                 if (gclass2823Instance == null)
                 {
-                    SmartActionLogger.Error($"❌ [LoopTime] Could not get instance of GClass2823_0");
+                    SmartActionLogger.Error($"❌ [LoopTime] Could not get instance of GClass3019_0");
                     return;
                 }
 
@@ -109,9 +113,9 @@ namespace SmartAction.Utils
             catch (Exception ex)
             {
                 SmartActionLogger.Error($"[LoopTime] ⚠️ Unable to update LoopTime: {ex.Message}");
-                
+
                 _isInitialized = false;
-                try 
+                try
                 {
                     Initialize();
                     if (_isInitialized)

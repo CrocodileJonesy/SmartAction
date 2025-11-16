@@ -40,7 +40,7 @@ public abstract class SpeedHealing
         PatchMedEffectHooks.EffectUpdateCache[effect] = (movementState, currentEffectState);
 
         var type = effect.GetType();
-        var float12Field = ReflectionUtils.FindField(type, "float_12");
+        var float12Field = ReflectionUtils.FindField(type, "Float_12");
         var workTimeField = ReflectionUtils.FindProperty(type, "WorkStateTime");
 
         var key = (PatchDoMedEffect.LastHealingItem, currentEffectState);

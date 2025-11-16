@@ -37,7 +37,7 @@ public static class PatchMedEffectHooks
             if (!isValid)
                 return;
 
-            var float12Field = ReflectionUtils.GetOrCacheField(__instance.GetType(), "float_12");
+            var float12Field = ReflectionUtils.GetOrCacheField(__instance.GetType(), "Float_12");
 
             if (__instance is not IEffect effect)
             {
@@ -97,8 +97,8 @@ public static class PatchMedEffectHooks
 
                 var key = (medItem, effect.State);
 
-                var float12Field = ReflectionUtils.GetOrCacheField(__instance.GetType(), "float_12");
-                var workStateTimeProperty = ReflectionUtils.GetOrCacheProperty(typeof(ActiveHealthController.GClass2813), "WorkStateTime");
+                var float12Field = ReflectionUtils.GetOrCacheField(__instance.GetType(), "Float_12");
+                var workStateTimeProperty = ReflectionUtils.GetOrCacheProperty(typeof(ActiveHealthController.GClass3008), "WorkStateTime");
 
                 if (float12Field?.GetValue(__instance)
                         is not (float float12 and > 0f and < 20f) ||

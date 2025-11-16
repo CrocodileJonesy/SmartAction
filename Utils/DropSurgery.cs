@@ -162,7 +162,13 @@ public abstract class DropSurgery
                 yield break;
             }
 
-            var currentOp = meds.Class1172_0;
+            // Fix: make dynamic due to name clash in EFT namespace
+            dynamic medsVar = meds;
+            var currentOp = medsVar.ObservedMedsControllerClass;
+
+            // var currentOp = meds.CurrentHandsOperation as Player.MedsController.ObservedMedsControllerClass;
+
+
             if (currentOp == null)
             {
                 SmartActionLogger.Info("[CutAnimation] ✅ currentOp nul → soin terminé");
